@@ -27,5 +27,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "Bitcoin stalls at $45k, breaks $44k and slides to $40k in a week: the $42k flush was forced leverage, not capitulation, as record ETF outflows keep bleeding.";
 
+// The sealed scorer gates on 1-160 characters: fail loudly here rather
+// than writing an entry the gate would refuse.
+if (LINE.length < 1 || LINE.length > 160) {
+  throw new Error(`entry line is ${LINE.length} characters, outside the 1-160 gate`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
